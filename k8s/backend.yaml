@@ -19,7 +19,7 @@ data:
   DB_HOST: "receive-forms-postgres"
   DB_PORT: "5432"
   DB_NAME: "receive_forms"
-  DB_POOL_MAX: "10"
+  DB_POOL_MAX: "15"
   # Use migrations in production; never rely on synchronize for schema changes.
   DB_SYNCHRONIZE: "false"
   DB_LOGGING: "false"
