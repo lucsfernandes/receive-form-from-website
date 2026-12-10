@@ -4,6 +4,8 @@ on:
   push:
    branches:
     - master
+  # Permite rodar à mão (ex.: depois de mudar um secret como CORS_ORIGIN).
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -92,3 +94,11 @@ jobs:
       - name: kubectl apply
         run: |
           kubectl apply -k backend/k8s
+
+      # O Secret (CORS_ORIGIN etc.) só é lido quando o pod inicia. Num re-run do
+      # mesmo commit a imagem não muda e o apply não reinicia os pods, então o
+      # valor novo nunca entrava. O restart força os pods a lerem o Secret atual.
+      - name: Reiniciar a API para ler o Secret atualizado
+        run: |
+          kubectl -n receive-forms rollout restart deployment/receive-forms-api
+          kubectl -n receive-forms rollout status deployment/receive-forms-api --timeout=180s
